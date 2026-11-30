@@ -1,17 +1,16 @@
 # Changelog
 
-## 1.2.0
+## 1.0.2
 
-### Minor Changes
+### Patch Changes
 
-- Set an optional `timeZone` for displayed dates without changing the underlying timestamps.
+- b2be08d: Uses Quartz's own `preact` instead of bundling a second copy (`noExternal` in the build overrode the externals). Components now share one Preact instance with Quartz and other plugins, so hooks and context work across them, and the bundle is smaller.
 
-## 1.1.0
+## 1.0.1
 
-### Minor Changes
+### Patch Changes
 
-- Configure which dates and reading time to display, in what order, and with optional prefixes, suffixes, and a delimiter.
-- Keep `showReadingTime` and `showComma` working for existing configurations.
+- 2eb4173: Releases are published from GitHub Actions with npm trusted publishing, so each version on npm now carries provenance linking it to the commit and workflow that built it. No changes to the package itself.
 
 ## 1.0.0
 

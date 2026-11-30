@@ -52,6 +52,7 @@ ExternalPlugin.ContentMeta({
 | ----------------- | ------------------- | ---------------------------------------------------- | --------------------------------------------------------------------- |
 | `items`           | `ContentMetaItem[]` | `[{ type: "defaultDate" }, { type: "readingTime" }]` | Metadata items to display, in order. An empty array displays nothing. |
 | `delimiter`       | `string`            | `", "`                                               | Text between metadata items. An empty string disables the delimiter.  |
+| `timeZone`        | `string`            | Build machine's time zone                            | Time zone used to display dates.                                      |
 | `showReadingTime` | `boolean`           | `true`                                               | Deprecated. Whether to display reading time when `items` is omitted.  |
 | `showComma`       | `boolean`           | `true`                                               | Deprecated. Whether to display a comma when `delimiter` is omitted.   |
 
@@ -77,7 +78,18 @@ The following item types are supported:
 
 Dates are provided by the CreatedModifiedDate plugin. Dates and reading time use the site's locale. Prefixes, suffixes, and delimiters are displayed as plain text and are not translated.
 
-Items with unavailable dates are omitted, including their prefixes and suffixes. Delimiters are only displayed between available items. Pages without text content display no metadata.
+Items with unavailable dates are omitted, including their prefixes and suffixes. Delimiters are only displayed between available items. Pages without text content omit reading time but can still display dates.
+
+### Time zone
+
+Set `timeZone` to display all dates in a specific time zone, such as `"America/New_York"` or `"UTC"`:
+
+```yaml
+options:
+  timeZone: "America/New_York"
+```
+
+This option only changes how dates are displayed. It does not change how CreatedModifiedDate parses frontmatter. A date-only value parsed at midnight on the build machine may display as the previous or next day in another time zone.
 
 ### Legacy options
 

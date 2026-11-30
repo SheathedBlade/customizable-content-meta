@@ -1,6 +1,6 @@
 {
   "name": "@quartz-community/content-meta",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "ContentMeta component for Quartz - displays date and reading time",
   "type": "module",
   "license": "MIT",
@@ -86,7 +86,7 @@
     "name": "content-meta",
     "displayName": "Content Meta",
     "category": "component",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "quartzVersion": ">=5.0.0",
     "dependencies": [],
     "defaultOrder": 50,
@@ -116,6 +116,10 @@
       "delimiter": {
         "type": "string",
         "description": "Delimiter to use between content-meta items"
+      },
+      "timeZone": {
+        "type": "string",
+        "description": "Time zone used to display dates, such as America/New_York"
       }
     }
   },

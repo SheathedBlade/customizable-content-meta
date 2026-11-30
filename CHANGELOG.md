@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- Set an optional `timeZone` for displayed dates without changing the underlying timestamps.
+
+## 1.1.0
+
+### Minor Changes
+
+- Configure which dates and reading time to display, in what order, and with optional prefixes, suffixes, and a delimiter.
+- Keep `showReadingTime` and `showComma` working for existing configurations.
+
 ## 1.0.0
 
 ### Major Changes

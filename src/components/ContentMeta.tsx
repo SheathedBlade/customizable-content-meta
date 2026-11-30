@@ -62,7 +62,7 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
       const date = resolveDate(type);
       if (!date) return undefined;
 
-      return <DateComponent date={date} locale={locale} />;
+      return <DateComponent date={date} locale={locale} timeZone={options.timeZone} />;
     }
 
     const segments = options.items.flatMap((item, index) => {

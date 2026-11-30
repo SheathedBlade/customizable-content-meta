@@ -26,6 +26,9 @@ export interface ContentMetaOptions {
    */
   delimiter?: string;
 
+  /** Time zone used to display dates. Defaults to the build machine's time zone. */
+  timeZone?: string;
+
   /** @deprecated Use items instead. Ignored when items is supplied */
   showReadingTime?: boolean;
 
@@ -36,9 +39,23 @@ export interface ContentMetaOptions {
 export interface ResolvedContentMetaOptions {
   items: ContentMetaItem[];
   delimiter: string;
+  timeZone?: string;
 }
 
 export function resolveOptions(options: ContentMetaOptions = {}): ResolvedContentMetaOptions {
+  const { timeZone } = options;
+  if (timeZone !== undefined) {
+    if (typeof timeZone !== "string") {
+      throw new Error('ContentMeta: timeZone must be a string such as "America/New_York".');
+    }
+
+    try {
+      new Intl.DateTimeFormat(undefined, { timeZone });
+    } catch (cause) {
+      throw new Error(`ContentMeta: invalid timeZone ${JSON.stringify(timeZone)}.`, { cause });
+    }
+  }
+
   const defaultItems: ContentMetaItem[] = [{ type: "defaultDate" }];
   if (options.showReadingTime !== false) {
     defaultItems.push({ type: "readingTime" });
@@ -47,5 +64,6 @@ export function resolveOptions(options: ContentMetaOptions = {}): ResolvedConten
   return {
     items: options.items ?? defaultItems,
     delimiter: options.delimiter ?? (options.showComma === false ? "" : ", "),
+    timeZone,
   };
 }
